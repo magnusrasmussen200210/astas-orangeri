@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><title>Hjertets kurver</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="./css/spil.css">
+<style>html,body{height:auto;overflow:auto}main{display:grid;gap:14px;max-width:560px;margin:auto;padding:14px}.kort{max-width:none;max-height:none}svg{display:block;width:100%;height:auto}svg text{font:700 11px var(--f);fill:#6b5642}</style></head>
+<body><main id="m"></main>
+<script type="module">
+// Kontrolside, ikke en del af spillet: alle tilstande tegnet direkte fra js/fysiologi/hjerte.js. Spillets kurver skal se sådan ud.
+import {tilstand, slag, areal} from './js/fysiologi/hjerte.js';
+const LISTE = [['Raskt hjerte', {}], ['Mere fyldning', {edv: 150}], ['Højere tryk i aorta', {tryk: 125}], ['Mere kraft', {kraft: 100 / 30}], ['Utæt aortaklap', {lak: .4}]];
+const linje = (l, x, y, f, b = 3.5, e = '') => `<path d="${l.map((p, i) => (i ? 'L' : 'M') + x(p).toFixed(1) + ' ' + y(p).toFixed(1)).join('')}" fill="none" stroke="${f}" stroke-width="${b}" stroke-linejoin="round" ${e}/>`;
+const rask = slag(tilstand()), k = n => String(Math.round(n * 10) / 10).replace('.', ',');
+for (const [navn, s] of LISTE) {
+  const t = tilstand(s), p = slag(t), X = q => 44 + q.V * 1.4, Y = q => 176 - q.P * .95, T = 60 / t.puls, x = q => 44 + q.t / T * 290; let a = '', b = '';
+  for (const v of [0, 50, 100, 150, 200]) a += `<path d="M${44 + v * 1.4} 176v5" stroke="#8a7a68"/><text x="${44 + v * 1.4}" y="192" text-anchor="middle">${v}</text>`;
+  for (const v of [0, 40, 80, 120, 160]) for (const z of [0, 1]) { const q = `<path d="M44 ${176 - v * .95}H340" stroke="#e2d2b5"/><text x="38" y="${180 - v * .95}" text-anchor="end">${v}</text>`; z ? b += q : a = q + a; }
+  a += linje(rask, X, Y, '#cbb79a', 3, 'stroke-dasharray="6 5"') + linje(p, X, Y, '#b23a1e') + '<text x="340" y="206" text-anchor="end">Rumfang i venstre kammer (mL)</text><text x="6" y="12">Tryk (mmHg)</text>';
+  b += linje(p, x, q => 176 - q.aorta * .95, '#1f6f63') + linje(p, x, Y, '#b23a1e') + '<text x="340" y="194" text-anchor="end">Tid, ét slag. Rød: kammeret. Grøn: aorta</text>';
+  const d = document.createElement('section'); d.className = 'kort';
+  d.innerHTML = `<h2>${navn}</h2><div class="tavle"><svg viewBox="0 0 350 210">${a}</svg></div><div class="tavle"><svg viewBox="0 0 350 200">${b}</svg></div><p>Fyldt ${k(t.edv)} mL, tilbage ${k(t.esv)} mL, slagvolumen ${k(t.sv)} mL (${k(t.frem)} når frem), EF ${k(t.ef * 100)} %, minutvolumen ${k(t.minutFrem)} L, blodtryk ${k(t.sys)}/${k(t.dia)}, areal ${Math.round(areal(t) / 100) * 100} mmHg·mL.</p>`;
+  document.getElementById('m').append(d);
+}
+</script></body></html>

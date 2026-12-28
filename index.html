@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Astas Orangeri</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4fa9cf">
+<meta name="robots" content="noindex">
+<meta name="udgave" content="start-1">
+<link rel="stylesheet" href="./css/spil.css">
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-4px}
+#vent{position:fixed;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;background:#a9d9e4}
+#logo{--s:clamp(40px,12.5vw,76px);position:fixed;left:0;right:0;top:max(3.5vh,14px);display:grid;justify-items:center;pointer-events:none;font:800 var(--s)/.8 var(--f);color:#fff;filter:drop-shadow(0 8px 14px #0004);transition:opacity .4s,transform .4s}
+#logo svg{overflow:visible;width:calc(var(--s)*3.5);height:auto;margin-bottom:calc(var(--s)*-.06);fill:none;stroke:var(--guld);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;animation:tag .6s .75s cubic-bezier(.3,1.5,.6,1) backwards}#logo .k0{stroke:#7a2a16;stroke-width:16}
+#logo b{display:block;letter-spacing:-.01em;-webkit-text-stroke:.2em #7a2a16;paint-order:stroke fill;text-shadow:0 .075em 0 #7a2a16}
+#logo i{display:inline-block;font-style:normal;animation:bogstav .5s calc(var(--i)*45ms) cubic-bezier(.3,1.7,.6,1) backwards}
+#logo.vaek{opacity:0;transform:translateY(-30px)}
+@keyframes bogstav{from{transform:translateY(-.7em) scale(.5);opacity:0}}@keyframes tag{from{transform:translateY(-60px);opacity:0}}
+@media(max-height:640px){#logo{--s:46px;top:8px}}
+@media (orientation:landscape) and (max-height:620px),(min-width:900px){#logo{right:min(46vw,460px);--s:clamp(40px,8vw,90px)}}
+#lyd{right:12px}#lyd .fra,#lyd.fra .til{display:none}#lyd.fra .fra{display:inline}
+</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0" role="img" aria-label="Astas have i 3D med lægehuset og garagen. Drej med piletasterne, zoom med plus og minus."></canvas>
+<div id="logo" role="img" aria-label="Astas Orangeri"><b>Astas</b><b>Orangeri</b></div>
+<button id="lyd" class="rund" type="button" aria-label="Lyd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="til" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="fra" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<footer id="bund" aria-live="polite"></footer>
+<div id="vent">Gør haven klar …</div>
+<script type="module" src="./js/start.js"></script>
+</body>
+</html>
